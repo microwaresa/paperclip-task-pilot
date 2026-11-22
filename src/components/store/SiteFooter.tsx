@@ -38,6 +38,7 @@ export function SiteFooter() {
           <Link to="/orders" search={{ placed: undefined }} className="block py-0.5 opacity-70 hover:opacity-100">طلباتي</Link>
           <Link to="/cart" className="block py-0.5 opacity-70 hover:opacity-100">العربة</Link>
           <Link to="/favorites" className="block py-0.5 opacity-70 hover:opacity-100">المفضلة</Link>
+          <Link to="/driver" className="block py-0.5 opacity-70 hover:opacity-100">مساحة السائق / انضم لفريق التوصيل</Link>
         </div>
         <div>
           <div className="mb-2 font-bold">الشحن والتواصل</div>

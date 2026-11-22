@@ -14,6 +14,7 @@ import { CouponManager } from "@/components/store/CouponManager";
 import { deliveryQuery } from "@/lib/settings.functions";
 import { StoreLayout } from "@/components/store/StoreLayout";
 import { BrandSettings } from "@/components/store/BrandSettings";
+import { DriverDispatch } from "@/components/store/DriverDispatch";
 
 const adminOrdersQuery = queryOptions({ queryKey: ["admin-orders"], queryFn: () => adminListOrders(), refetchInterval: 30_000 });
 const statusLabel: Record<string, string> = { pending: "قيد التجهيز", shipped: "تم الشحن", delivered: "تم التوصيل", cancelled: "ملغي" };
@@ -155,6 +156,7 @@ function OrdersPanel() {
 
 const adminSections = [
   { id: "orders", label: "الطلبات", icon: Package },
+  { id: "drivers", label: "السائقون والتوصيل", icon: Truck },
   { id: "merchants", label: "البائعون", icon: Store },
   { id: "withdrawals", label: "طلبات السحب", icon: Wallet },
   { id: "coupons", label: "أكواد الخصم", icon: TicketPercent },
@@ -175,7 +177,7 @@ function AdminPage() {
   async function refresh() {
     setRefreshing(true);
     try {
-      await Promise.all(["admin-orders", "admin-merchants", "admin-withdrawals", "admin-ledger", "coupons"].map((key) => qc.invalidateQueries({ queryKey: [key] })));
+      await Promise.all(["admin-orders", "admin-dispatch", "admin-merchants", "admin-withdrawals", "admin-ledger", "coupons"].map((key) => qc.invalidateQueries({ queryKey: [key] })));
     } finally { setRefreshing(false); }
   }
   return (
@@ -193,6 +195,7 @@ function AdminPage() {
         </TabsList>
         <div className="min-w-0">
           <TabsContent value="orders" className="mt-0"><OrdersPanel /></TabsContent>
+          <TabsContent value="drivers" className="mt-0"><DriverDispatch /></TabsContent>
           <TabsContent value="merchants" className="mt-0"><MerchantsPanel /></TabsContent>
           <TabsContent value="withdrawals" className="mt-0"><WithdrawalsPanel /></TabsContent>
           <TabsContent value="coupons" className="mt-0"><CouponManager scope="store" /></TabsContent>

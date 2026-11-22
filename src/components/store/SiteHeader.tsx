@@ -64,6 +64,7 @@ export function SiteHeader({ initialQuery = "" }: { initialQuery?: string }) {
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild><Link to="/orders" search={{ placed: undefined }}><Package className="h-4 w-4" />طلباتي</Link></DropdownMenuItem>
               <DropdownMenuItem asChild><Link to="/merchant"><Store className="h-4 w-4" />متجري (للبائعين)</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link to="/driver"><Package className="h-4 w-4" />مساحة السائق</Link></DropdownMenuItem>
               {isAdmin && <DropdownMenuItem asChild><Link to="/admin"><LayoutDashboard className="h-4 w-4" />لوحة الإدارة</Link></DropdownMenuItem>}
               <DropdownMenuItem onClick={signOut}><LogOut className="h-4 w-4" />تسجيل الخروج</DropdownMenuItem>
             </DropdownMenuContent>
