@@ -8,6 +8,7 @@ import { categories, fmt } from "@/lib/catalog";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/hooks/use-auth";
 import { SellerBell } from "@/lib/seller-alerts";
+import { StoreLogo } from "./StoreName";
 import { brandQuery } from "@/lib/settings.functions";
 import { supabase } from "@/integrations/supabase/client";
 import {

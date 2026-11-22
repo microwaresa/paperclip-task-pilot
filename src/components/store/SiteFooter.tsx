@@ -19,7 +19,7 @@ export function SiteFooter() {
     <footer className="mt-10 bg-secondary text-secondary-foreground">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 text-sm md:grid-cols-4">
         <div>
-          <div className="text-3xl font-black text-primary">{brand.storeName}</div>
+          {brand.logoUrl ? <img src={brand.logoUrl} alt={brand.storeName} className="h-12 w-auto max-w-44 rounded bg-card object-contain p-1" /> : <div className="text-3xl font-black text-primary">{brand.storeName}</div>}
           {brand.tagline && <p className="mt-2 opacity-70">{brand.tagline}</p>}
           {socials.length > 0 && (
             <div className="mt-3 flex gap-3">

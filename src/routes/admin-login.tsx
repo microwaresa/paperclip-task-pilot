@@ -4,8 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useQuery as useBrandQuery } from "@tanstack/react-query";
-import { brandQuery } from "@/lib/settings.functions";
+import { StoreLogo } from "@/components/store/StoreName";
 import { amIAdmin } from "@/lib/admin.functions";
 import { signUpErrorMessage } from "@/lib/auth-errors";
 
@@ -33,7 +32,6 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const brandName = useBrandQuery(brandQuery).data?.storeName;
 
   useEffect(() => {
     supabase.rpc("admin_exists").then(({ data }) => setHasAdmin(!!data));
@@ -72,7 +70,7 @@ function AdminLogin() {
   const creating = hasAdmin === false;
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-10">
-      <Link to="/" className="mb-6 text-4xl font-black">{brandName}<span className="text-accent">.</span></Link>
+      <Link to="/" className="mb-6 text-4xl font-black"><StoreLogo imgClass="h-14" /></Link>
       <div className="w-full max-w-sm space-y-4 rounded-lg bg-card p-6 shadow-sm">
         {sent ? (
           <div className="space-y-2 text-center">

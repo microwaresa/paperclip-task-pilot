@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 import { adminUpdateBrand } from "@/lib/admin.functions";
 import { brandQuery } from "@/lib/settings.functions";
 import { brandCss, brandSchema, contrast, DEFAULT_BRAND, textColor, type Brand } from "@/lib/brand";
@@ -37,6 +38,22 @@ export function BrandSettings() {
   const { data } = useQuery(brandQuery);
   const [b, setB] = useState<Brand>(DEFAULT_BRAND);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  async function uploadLogo(file?: File) {
+    if (!file) return;
+    if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) { toast.error("اختر صورة أقل من ٢ ميجابايت"); return; }
+    setUploading(true);
+    try {
+      const { data: u } = await supabase.auth.getUser();
+      const path = `${u.user?.id}/logo-${crypto.randomUUID()}.${file.name.split(".").pop() || "png"}`;
+      const { error } = await supabase.storage.from("product-images").upload(path, file, { contentType: file.type });
+      if (error) throw error;
+      const { data: signed, error: sErr } = await supabase.storage.from("product-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+      if (sErr || !signed) throw sErr;
+      set("logoUrl", signed.signedUrl);
+      toast.success("تم رفع الشعار، اضغط «حفظ الهوية» لتطبيقه");
+    } catch { toast.error("تعذر رفع الشعار"); } finally { setUploading(false); }
+  }
   useEffect(() => { if (data) setB(data); }, [data]);
 
   const set = <K extends keyof Brand>(k: K, v: Brand[K]) => setB((x) => ({ ...x, [k]: v }));
@@ -64,6 +81,16 @@ export function BrandSettings() {
       </div>
 
       <Section title="هوية المتجر">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex h-16 w-40 items-center justify-center rounded-md border bg-muted/40">
+            {b.logoUrl ? <img src={b.logoUrl} alt="الشعار الحالي" className="max-h-14 max-w-36 object-contain" /> : <span className="text-xs text-muted-foreground">لا يوجد شعار</span>}
+          </div>
+          <label className="cursor-pointer rounded-md border px-3 py-2 text-sm font-bold">{uploading ? "جارٍ الرفع..." : "رفع شعار"}
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="رفع شعار" className="sr-only" disabled={uploading} onChange={(e) => uploadLogo(e.target.files?.[0])} />
+          </label>
+          {b.logoUrl && <Button type="button" variant="outline" size="sm" onClick={() => set("logoUrl", "")}>إزالة الشعار</Button>}
+          <p className="w-full text-xs text-muted-foreground">بدون شعار يظهر اسم المتجر كنص. يفضّل صورة عرضية بخلفية شفافة.</p>
+        </div>
         <div className="grid gap-3 md:grid-cols-2">
           <Field label="اسم المتجر" required maxLength={30} value={b.storeName} onChange={(e) => set("storeName", e.target.value)} />
           <Field label="الشعار النصي (يظهر في التذييل)" maxLength={120} value={b.tagline} onChange={(e) => set("tagline", e.target.value)} />
@@ -84,7 +111,7 @@ export function BrandSettings() {
         <div className="overflow-hidden rounded-lg border" aria-label="معاينة الألوان">
           <style>{brandCss(b).replace(":root", ".brand-preview")}</style>
           <div className="brand-preview">
-            <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground"><span className="text-xl font-black">{b.storeName || "—"}<span className="text-accent">.</span></span><span className="text-xs">معاينة</span></div>
+            <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">{b.logoUrl ? <img src={b.logoUrl} alt="" className="h-8 w-auto object-contain" /> : <span className="text-xl font-black">{b.storeName || "—"}<span className="text-accent">.</span></span>}<span className="text-xs">معاينة</span></div>
             <div className="flex flex-wrap items-center gap-3 bg-background p-4 text-foreground">
               <span className="rounded-md bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">تسوق الآن</span>
               <span className="rounded bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">-٢٠٪</span>

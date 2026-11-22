@@ -8,6 +8,7 @@ export const slideSchema = z.object({ badge: text(40), title: text(80), text: te
 
 export const brandSchema = z.object({
   storeName: text(30).min(1, "اسم المتجر مطلوب"),
+  logoUrl: z.union([z.literal(""), z.string().url().max(2000).refine((u) => u.startsWith("https://"))]),
   tagline: text(120),
   colors: z.object({ primary: hex, secondary: hex, accent: hex, background: hex }),
   announcement: z.object({ enabled: z.boolean(), text: text(160) }),
@@ -21,6 +22,7 @@ export type Brand = z.infer<typeof brandSchema>;
 
 export const DEFAULT_BRAND: Brand = {
   storeName: "سين",
+  logoUrl: "",
   tagline: "اكتشف عالمًا من الاختيارات",
   colors: { primary: "#B5CFA3", secondary: "#22352C", accent: "#A23D01", background: "#FFFFFF" },
   announcement: { enabled: false, text: "" },
