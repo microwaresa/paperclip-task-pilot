@@ -1,6 +1,7 @@
 # Roadmap
 - [x] Driver workspace, admin dispatch, delivery state/cash validation and opt-in foreground GPS UI/server contract.
-- [ ] Apply Lovable-managed driver schema/RPCs and pass cross-account, COD, order-status and GPS integration checks in DRIVERS.md before publishing the driver feature.
+- [x] Implement driver schema/RPC migration and pass isolated PostgreSQL cross-account, COD, order-status, GPS, return/retry and concurrent-assignment integration checks.
+- [ ] Apply driver migration 0013 to the live project and complete authenticated acceptance/device checks in DRIVERS.md before publishing the driver feature.
 - [x] Restrict product photo file access and verify public store settings security findings (anonymous listing blocked; seller listing/signing and shopper photos verified).
 - [x] Sweep all photo/settings consumers for the same access issue; document checked paths and verification limits in security-access-review.md.
 - [x] Replace the supplied yellow #FEE16C with a sage green that pairs with #22352C.
